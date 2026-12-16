@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
 import type { Route } from './+types/root';
+import { MotionProvider } from './components/motion/MotionProvider';
 import { SITE } from './lib/seo/currentSite';
 import { organizationJsonLd, serializeJsonLd, webSiteJsonLd } from './lib/seo/jsonLd';
 import './app.css';
@@ -53,6 +54,10 @@ export const Layout = ({ children }: { children: ReactNode }) => (
   </html>
 );
 
-const App = () => <Outlet />;
+const App = () => (
+  <MotionProvider>
+    <Outlet />
+  </MotionProvider>
+);
 
 export default App;

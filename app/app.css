@@ -89,6 +89,9 @@
   --animate-sheet-in: sheet-in var(--mt-duration-base) var(--ease-out-brand);
   --animate-sheet-out: sheet-out var(--mt-duration-fast) ease-in forwards;
 
+  /* Hero entrance: delay comes from --reveal-delay set by <Reveal> */
+  --animate-reveal: reveal 560ms var(--ease-out-brand) var(--reveal-delay, 0ms) both;
+
   @keyframes dropdown-in {
     from {
       opacity: 0;
@@ -113,6 +116,13 @@
   @keyframes sheet-out {
     to {
       opacity: 0;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
 }
