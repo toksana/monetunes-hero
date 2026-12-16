@@ -22,16 +22,16 @@ const UseCasesItem = ({ label, links }: HeaderContent['useCases']) => (
   <NavigationMenu.Item className="relative">
     <NavigationMenu.Trigger className={cn('group flex items-center gap-1', NAV_LINK)}>
       {label}
-      <ChevronDownIcon className="duration-base ease-out-brand size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+      <ChevronDownIcon className="size-3.5 transition-transform duration-base ease-out-brand group-data-[state=open]:rotate-180" />
     </NavigationMenu.Trigger>
-    <NavigationMenu.Content className="border-line/10 bg-surface-2 motion-safe:data-[state=closed]:animate-dropdown-out motion-safe:data-[state=open]:animate-dropdown-in absolute top-full left-0 mt-2 w-110 rounded-md border p-2 shadow-2xl">
+    <NavigationMenu.Content className="absolute top-full left-0 mt-2 w-110 rounded-md border border-line/10 bg-surface-2 p-2 shadow-2xl motion-safe:data-[state=closed]:animate-dropdown-out motion-safe:data-[state=open]:animate-dropdown-in">
       <ul className="grid grid-cols-2 gap-1">
         {links.map((link) => (
           <li key={link.href}>
             <NavigationMenu.Link
               href={link.href}
               className={cn(
-                'text-fg-primary duration-fast hover:bg-line/6 block rounded-sm p-3 text-sm font-medium transition-colors',
+                'block rounded-sm p-3 text-sm font-medium text-fg-primary transition-colors duration-fast hover:bg-line/6',
                 FOCUS_RING,
               )}
             >

@@ -23,7 +23,7 @@ export const SiteHeader = ({ content, mainId }: SiteHeaderProps) => {
   return (
     <header
       className={cn(
-        'duration-base ease-out-brand fixed inset-x-0 top-0 z-40 border-b transition-colors',
+        'fixed inset-x-0 top-0 z-40 border-b transition-colors duration-base ease-out-brand',
         scrolled
           ? 'border-line/8 bg-canvas/80 backdrop-blur-md'
           : 'border-transparent bg-transparent',
@@ -31,7 +31,7 @@ export const SiteHeader = ({ content, mainId }: SiteHeaderProps) => {
     >
       <a
         href={`#${mainId}`}
-        className="bg-accent text-accent-fg sr-only rounded-sm px-4 py-2 text-sm font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+        className="sr-only rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-fg focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
       >
         {content.skipToContent}
       </a>

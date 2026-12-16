@@ -9,7 +9,7 @@ interface DesktopActionsProps {
 export const DesktopActions = ({ content }: DesktopActionsProps) => (
   <div className="hidden items-center gap-3 lg:flex">
     <Button size="sm">{content.bookDemo}</Button>
-    <div className="border-line/10 flex items-center border-l pl-2.5">
+    <div className="flex items-center border-l border-line/10 pl-2.5">
       <ButtonLink href={content.signIn.href} variant="ghost" size="sm">
         {content.signIn.label}
       </ButtonLink>

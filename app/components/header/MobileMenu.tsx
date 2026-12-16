@@ -32,7 +32,7 @@ const UseCasesDisclosure = ({ label, links }: HeaderContent['useCases']) => (
         )}
       >
         {label}
-        <ChevronDownIcon className="duration-base ease-out-brand size-4 transition-transform group-open:rotate-180" />
+        <ChevronDownIcon className="size-4 transition-transform duration-base ease-out-brand group-open:rotate-180" />
       </summary>
       <ul className="pb-2 pl-4">
         {links.map((link) => (
@@ -60,7 +60,7 @@ export const MobileMenu = ({ content }: MobileMenuProps) => (
     <Dialog.Portal>
       <Dialog.Content
         aria-describedby={undefined}
-        className="bg-canvas motion-safe:data-[state=closed]:animate-sheet-out motion-safe:data-[state=open]:animate-sheet-in fixed inset-0 z-50 flex flex-col overflow-y-auto lg:hidden"
+        className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-canvas motion-safe:data-[state=closed]:animate-sheet-out motion-safe:data-[state=open]:animate-sheet-in lg:hidden"
       >
         <Dialog.Title className="sr-only">{content.mobileMenu.title}</Dialog.Title>
 
@@ -94,7 +94,7 @@ export const MobileMenu = ({ content }: MobileMenuProps) => (
           </a>
         </nav>
 
-        <div className="border-line/10 grid gap-2 border-t px-4 py-4">
+        <div className="grid gap-2 border-t border-line/10 px-4 py-4">
           <Button size="lg" fullWidth>
             {content.bookDemo}
           </Button>
