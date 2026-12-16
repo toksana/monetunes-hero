@@ -1,0 +1,29 @@
+# Static deploy of the pre-rendered build (react-router.config.ts: ssr: false).
+# Node comes from .nvmrc and pnpm from package.json "packageManager" (Corepack),
+# so local and CI builds use the same versions.
+[build]
+  command = "pnpm build"
+  publish = "build/client"
+
+# Pre-rendered pages and real files are served as is (Netlify "shadowing":
+# a rule only applies when no file matches). Every other path gets the SPA
+# fallback with a real 404 status: React Router boots there and renders the
+# root ErrorBoundary ("Page not found"), and crawlers see a 404, not a soft 404.
+[[redirects]]
+  from = "/*"
+  to = "/__spa-fallback.html"
+  status = 404
+
+# Vite content-hashes everything in /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
