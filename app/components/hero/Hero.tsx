@@ -14,12 +14,14 @@ interface HeroProps {
   content: HeroContent;
   /** Right-hand visual from lg up; stacks under the copy on phones and tablets. */
   illustration?: ReactNode;
+  /** Strip under the hero (the society marquee); from lg up it sits at the bottom of the first screen. */
+  footer?: ReactNode;
 }
 
-export const Hero = ({ content, illustration }: HeroProps) => (
+export const Hero = ({ content, illustration, footer }: HeroProps) => (
   <section aria-labelledby={TITLE_ID} className="relative">
-    <div className="mx-auto flex max-w-7xl flex-col px-6 pt-28 pb-12 md:pt-32 lg:min-h-svh lg:justify-center lg:pt-36">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-10 xl:gap-16">
+    <div className="mx-auto flex max-w-7xl flex-col px-6 pt-28 md:pt-32 lg:min-h-svh lg:pt-24">
+      <div className="grid flex-1 items-center gap-12 pb-12 lg:grid-cols-2 lg:gap-10 xl:gap-16">
         <div>
           <HeroCopy headline={content.headline} subtitle={content.subtitle} titleId={TITLE_ID} />
           <div className="mt-8 max-w-xl">
@@ -38,6 +40,7 @@ export const Hero = ({ content, illustration }: HeroProps) => (
         </div>
         {illustration && <Reveal order={2}>{illustration}</Reveal>}
       </div>
+      {footer && <Reveal order={4}>{footer}</Reveal>}
     </div>
   </section>
 );
