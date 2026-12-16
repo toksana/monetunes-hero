@@ -12,6 +12,7 @@ const twMerge = extendTailwindMerge({
       text: ['control'],
       radius: ['tile'],
       ease: ['out-brand'],
+      leading: ['display'],
     },
     classGroups: {
       duration: [{ duration: ['fast', 'base', 'slow'] }],

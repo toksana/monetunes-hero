@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react';
 
 /**
- * The few line icons the header needs, inlined to avoid an icon-library
+ * The few line icons the page needs, inlined to avoid an icon-library
  * dependency. 24×24 grid, 2px stroke, currentColor (same look as lucide).
  */
 
@@ -38,5 +38,25 @@ export const MenuIcon = (props: IconProps) => (
 export const CloseIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M18 6 6 18M6 6l12 12" />
+  </Icon>
+);
+
+export const SearchIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m21 21-4.3-4.3" />
+  </Icon>
+);
+
+export const CheckIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M20 6 9 17l-5-5" />
+  </Icon>
+);
+
+export const AlertIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 8v4M12 16h.01" />
   </Icon>
 );
