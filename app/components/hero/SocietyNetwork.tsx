@@ -2,6 +2,7 @@ import { useId } from 'react';
 
 import type { HeroContent } from '~/content/home';
 
+import { RailPulses } from './RailPulses';
 import { NETWORK_SOCIETIES, type SocietyNodeData } from './societies';
 import {
   buildNetworkLayout,
@@ -79,7 +80,7 @@ interface SocietyNetworkProps {
   content: HeroContent['network'];
 }
 
-/** Societies on both sides, rails into the Monetunes hub. Purely decorative motion comes later. */
+/** Societies on both sides, rails into the Monetunes hub, with pulses flowing in. */
 export const SocietyNetwork = ({ content }: SocietyNetworkProps) => {
   const railGradientId = useId();
   const { viewBox, rails, nodes } = LAYOUT;
@@ -126,6 +127,7 @@ export const SocietyNetwork = ({ content }: SocietyNetworkProps) => {
           ) : null;
         })}
 
+        <RailPulses layout={LAYOUT} />
         <Hub />
       </svg>
     </div>
