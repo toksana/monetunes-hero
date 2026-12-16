@@ -1,8 +1,13 @@
 # Static deploy of the pre-rendered build (react-router.config.ts: ssr: false).
 # Node comes from .nvmrc and pnpm from package.json "packageManager" (Corepack),
 # so local and CI builds use the same versions.
+#
+# VITE_SITE_URL=$URL: absolute URLs (canonical, og:image, sitemap, robots) use
+# this deploy's own address, so link previews of the demo show its OG image.
+# Netlify's read-only $URL is the site's main address. Without the variable
+# (local builds), they point at https://www.monetunes.com.
 [build]
-  command = "pnpm build"
+  command = "VITE_SITE_URL=$URL pnpm build"
   publish = "build/client"
 
 # Pre-rendered pages and real files are served as is (Netlify "shadowing":
