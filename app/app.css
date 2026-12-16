@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+
+/*
+ * Design tokens: the only place where raw color, radius and motion values live.
+ *
+ * Two layers:
+ * 1. Primitives (:root, --mt-*): raw values taken from monetunes.com. They do
+ *    NOT generate utilities, so components cannot reach for them directly.
+ * 2. Semantic tokens (@theme): what components use (bg-canvas, text-fg-muted,
+ *    border-line, bg-accent ...). They point at primitives.
+ *
+ * `--color-*: initial` removes Tailwind's default palette, so `bg-red-500`
+ * does not exist: a new color has to be added here as a token first.
+ */
+
+:root {
+  /* Neutrals (hsl lightness on a 0% saturation scale, as on the live site) */
+  --mt-neutral-1000: hsl(0 0% 4%);
+  --mt-neutral-950: hsl(0 0% 8%);
+  --mt-neutral-900: hsl(0 0% 10%);
+  --mt-neutral-850: hsl(0 0% 13%);
+  --mt-neutral-800: hsl(0 0% 16%);
+  --mt-neutral-750: hsl(0 0% 18%);
+  --mt-neutral-500: hsl(0 0% 50%);
+  --mt-neutral-300: hsl(0 0% 72%);
+  --mt-neutral-50: hsl(0 0% 98%);
+  --mt-white: hsl(0 0% 100%);
+
+  /* Brand */
+  --mt-red-600: hsl(351 78% 47%);
+  --mt-red-700: hsl(351 78% 38%);
+
+  /* Motion durations (mirrored in app/lib/motion.ts for JS-driven animations) */
+  --mt-duration-fast: 120ms;
+  --mt-duration-base: 200ms;
+  --mt-duration-slow: 400ms;
+}
+
+@theme {
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-canvas: var(--mt-neutral-1000);
+  --color-surface-1: var(--mt-neutral-950);
+  --color-surface-2: var(--mt-neutral-900);
+  --color-surface-3: var(--mt-neutral-850);
+  --color-surface-4: var(--mt-neutral-800);
+
+  /* Foreground */
+  --color-fg-primary: var(--mt-neutral-50);
+  --color-fg-secondary: var(--mt-neutral-300);
+  --color-fg-muted: var(--mt-neutral-500);
+
+  /* Lines: hairlines are the primary foreground at low opacity (border-line/14) */
+  --color-line: var(--mt-neutral-50);
+  --color-line-solid: var(--mt-neutral-750);
+
+  /* Brand accent */
+  --color-accent: var(--mt-red-600);
+  --color-accent-press: var(--mt-red-700);
+  --color-accent-fg: var(--mt-white);
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Typography */
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-tile: 1.25rem;
+
+  /* Motion easing (mirrored in app/lib/motion.ts) */
+  --ease-out-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Tailwind has no theme namespace for durations, so token-backed utilities
+   are declared explicitly: duration-fast / duration-base / duration-slow. */
+@utility duration-fast {
+  transition-duration: var(--mt-duration-fast);
+}
+
+@utility duration-base {
+  transition-duration: var(--mt-duration-base);
+}
+
+@utility duration-slow {
+  transition-duration: var(--mt-duration-slow);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas text-fg-primary font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+}
