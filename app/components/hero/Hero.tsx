@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { Reveal } from '~/components/motion/Reveal';
 import type { HeroContent } from '~/content/home';
 
 import { ArtistSearchForm } from './ArtistSearchForm';
@@ -22,14 +23,20 @@ export const Hero = ({ content, illustration }: HeroProps) => (
         <div>
           <HeroCopy headline={content.headline} subtitle={content.subtitle} titleId={TITLE_ID} />
           <div className="mt-8 max-w-xl">
-            <ArtistSearchForm copy={content.search} />
+            <Reveal order={1}>
+              <ArtistSearchForm copy={content.search} />
+            </Reveal>
             <div className="mt-2 flex flex-col gap-6">
-              <TrustRow points={content.trustPoints} />
-              <DemoPrompt {...content.demo} />
+              <Reveal order={2}>
+                <TrustRow points={content.trustPoints} />
+              </Reveal>
+              <Reveal order={3}>
+                <DemoPrompt {...content.demo} />
+              </Reveal>
             </div>
           </div>
         </div>
-        {illustration}
+        {illustration && <Reveal order={2}>{illustration}</Reveal>}
       </div>
     </div>
   </section>
