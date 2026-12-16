@@ -1,4 +1,4 @@
-import { createSiteConfig, PRODUCTION_SITE_URL } from './site';
+import { createSiteConfig, resolveSiteUrl } from './site';
 
-/** Site config for this build. Set VITE_SITE_URL to point absolute URLs at a preview domain. */
-export const SITE = createSiteConfig(import.meta.env.VITE_SITE_URL ?? PRODUCTION_SITE_URL);
+/** Site config for this build. VITE_SITE_URL points absolute URLs at another origin (see netlify.toml). */
+export const SITE = createSiteConfig(resolveSiteUrl(import.meta.env.VITE_SITE_URL));

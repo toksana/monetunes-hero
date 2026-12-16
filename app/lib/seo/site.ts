@@ -18,6 +18,34 @@ export interface SiteConfig {
 
 export const PRODUCTION_SITE_URL = 'https://www.monetunes.com';
 
+const WEB_PROTOCOLS = new Set(['http:', 'https:']);
+
+// URL.parse would do, but this module also runs in browsers that predate it.
+const parseUrl = (value: string): URL | null => {
+  try {
+    return new URL(value);
+  } catch (error) {
+    if (error instanceof TypeError) return null;
+    throw error;
+  }
+};
+
+/**
+ * Origin for absolute URLs in this build, from VITE_SITE_URL. Unset or empty
+ * (a CI variable that expanded to nothing) means production. Anything else
+ * must be an absolute http(s) URL; only its origin is kept. An invalid value
+ * fails the build instead of shipping broken canonical and OG URLs.
+ */
+export const resolveSiteUrl = (raw: string | undefined): string => {
+  const value = raw?.trim() ?? '';
+  if (value === '') return PRODUCTION_SITE_URL;
+  const url = parseUrl(value);
+  if (!url || !WEB_PROTOCOLS.has(url.protocol)) {
+    throw new Error(`VITE_SITE_URL must be an absolute http(s) URL, got "${value}"`);
+  }
+  return url.origin;
+};
+
 export const createSiteConfig = (siteUrl: string = PRODUCTION_SITE_URL): SiteConfig => ({
   name: 'Monetunes',
   siteUrl,

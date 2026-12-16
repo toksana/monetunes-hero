@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Config } from '@react-router/dev/config';
 
 import { PAGE_LIST } from './app/lib/seo/pages';
-import { PRODUCTION_SITE_URL } from './app/lib/seo/site';
+import { resolveSiteUrl } from './app/lib/seo/site';
 import { buildRobotsTxt, buildSitemapXml } from './app/lib/seo/sitemap';
 
 export default {
@@ -16,7 +16,7 @@ export default {
   // sitemap.xml and robots.txt come from the same registry, so a new page
   // cannot be pre-rendered without being listed (or the other way round).
   buildEnd: async ({ reactRouterConfig }) => {
-    const siteUrl = process.env.VITE_SITE_URL ?? PRODUCTION_SITE_URL;
+    const siteUrl = resolveSiteUrl(process.env.VITE_SITE_URL);
     const clientDir = join(reactRouterConfig.buildDirectory, 'client');
 
     await Promise.all([
