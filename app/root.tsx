@@ -11,6 +11,7 @@ import { useHydrated } from './hooks/useHydrated';
 import { errorKind } from './lib/errorKind';
 import { SITE } from './lib/seo/currentSite';
 import { organizationJsonLd, serializeJsonLd, webSiteJsonLd } from './lib/seo/jsonLd';
+import { CLEAN_HEAD_SCRIPT } from './lib/cleanHead';
 import './app.css';
 
 // Same value as the `canvas` token. Browsers read theme-color from HTML,
@@ -50,6 +51,8 @@ export const Layout = ({ children }: { children: ReactNode }) => (
         // Safe: serializeJsonLd escapes "<", so the payload cannot close the tag.
         dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }}
       />
+      {/* Last in <head>: runs after the parser has seen every injected node, before hydration. */}
+      <script dangerouslySetInnerHTML={{ __html: CLEAN_HEAD_SCRIPT }} />
     </head>
     <body>
       {children}
