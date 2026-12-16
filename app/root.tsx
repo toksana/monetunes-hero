@@ -3,7 +3,12 @@ import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
 import type { Route } from './+types/root';
+import { ErrorPage } from './components/error/ErrorPage';
 import { MotionProvider } from './components/motion/MotionProvider';
+import { ERROR_PAGE } from './content/errors';
+import { HEADER } from './content/home';
+import { useHydrated } from './hooks/useHydrated';
+import { errorKind } from './lib/errorKind';
 import { SITE } from './lib/seo/currentSite';
 import { organizationJsonLd, serializeJsonLd, webSiteJsonLd } from './lib/seo/jsonLd';
 import './app.css';
@@ -61,3 +66,18 @@ const App = () => (
 );
 
 export default App;
+
+// Unknown URLs land here via the SPA fallback; thrown errors too. The fallback
+// HTML has an empty body, so the page renders only after hydration: rendering
+// it during hydration would not match that HTML (React hydration error 418).
+export const ErrorBoundary = ({ error }: Route.ErrorBoundaryProps) => {
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+  return (
+    <ErrorPage
+      copy={ERROR_PAGE[errorKind(error)]}
+      siteName={SITE.name}
+      homeLabel={HEADER.homeLabel}
+    />
+  );
+};
