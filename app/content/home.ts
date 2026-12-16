@@ -83,6 +83,7 @@ export interface HeroContent {
   };
   trustPoints: readonly string[];
   demo: { prompt: string; cta: string };
+  network: { label: string; moreSocieties: string };
 }
 
 export const HERO = {
@@ -107,4 +108,9 @@ export const HERO = {
   // Facts from the live site's own meta description; no new claims.
   trustPoints: ['No upfront fee', 'No subscription', 'Keep 100% ownership'],
   demo: { prompt: 'Label, publisher or manager?', cta: 'Book a demo' },
+  network: {
+    label:
+      'Monetunes collecting royalties from PRS for Music, GEMA, SACEM, ASCAP, JASRAC and 200+ collection societies worldwide',
+    moreSocieties: '200+',
+  },
 } as const satisfies HeroContent;
