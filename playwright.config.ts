@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+const CRAWLER_SPECS = /seo\.spec\.ts$/;
 
 // e2e runs against the production build, so it checks the pre-rendered HTML
 // that crawlers receive, not the dev server.
@@ -15,13 +16,17 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    // Viewport-independent checks of the pre-rendered HTML and crawler files run once.
+    { name: 'crawler', testMatch: CRAWLER_SPECS, use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testIgnore: CRAWLER_SPECS, use: { ...devices['Pixel 7'] } },
     {
       name: 'tablet',
+      testIgnore: CRAWLER_SPECS,
       use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 1024 } },
     },
     {
       name: 'desktop',
+      testIgnore: CRAWLER_SPECS,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
   ],
