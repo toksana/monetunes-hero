@@ -83,6 +83,8 @@
   /* Enter/exit animations for Radix popovers (driven by data-state) */
   --animate-dropdown-in: dropdown-in var(--mt-duration-base) var(--ease-out-brand);
   --animate-dropdown-out: dropdown-out var(--mt-duration-fast) ease-in forwards;
+  --animate-sheet-in: sheet-in var(--mt-duration-base) var(--ease-out-brand);
+  --animate-sheet-out: sheet-out var(--mt-duration-fast) ease-in forwards;
 
   @keyframes dropdown-in {
     from {
@@ -95,6 +97,19 @@
     to {
       opacity: 0;
       transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes sheet-out {
+    to {
+      opacity: 0;
     }
   }
 }

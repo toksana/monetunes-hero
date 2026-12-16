@@ -6,6 +6,7 @@ import { cn } from '~/lib/cn';
 import { DesktopActions } from './DesktopActions';
 import { DesktopNav } from './DesktopNav';
 import { Logo } from './Logo';
+import { MobileMenu } from './MobileMenu';
 
 /** Pixels scrolled before the header gets its solid, blurred background. */
 const SCROLL_THRESHOLD = 8;
@@ -43,6 +44,7 @@ export const SiteHeader = ({ content, mainId }: SiteHeaderProps) => {
             <ButtonLink href={content.signUp.href} variant="outline" size="sm">
               {content.signUp.label}
             </ButtonLink>
+            <MobileMenu content={content} />
           </div>
         </div>
       </div>
