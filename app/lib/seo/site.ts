@@ -23,7 +23,7 @@ export const createSiteConfig = (siteUrl: string = PRODUCTION_SITE_URL): SiteCon
   siteUrl,
   locale: 'en_US',
   twitterHandle: '@getmonetunes',
-  logoPath: '/logo.png',
+  logoPath: '/favicon-512.png',
   description:
     'Music rights infrastructure that recovers unpaid royalties for artists, labels, and publishers across 200+ societies.',
   sameAs: [

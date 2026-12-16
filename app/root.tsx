@@ -3,11 +3,20 @@ import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
 import type { Route } from './+types/root';
+import { SITE } from './lib/seo/currentSite';
+import { organizationJsonLd, serializeJsonLd, webSiteJsonLd } from './lib/seo/jsonLd';
 import './app.css';
 
-// Preload only the latin subset: it is the one the hero text needs on first
-// paint. Other subsets load on demand through `unicode-range`.
+// Same value as the `canvas` token. Browsers read theme-color from HTML,
+// so it has to be a literal here.
+const THEME_COLOR = '#0a0a0a'; // lint-tokens-ignore
+
+// Site-wide structured data, rendered once into every pre-rendered page.
+const SITE_JSON_LD = serializeJsonLd([organizationJsonLd(SITE), webSiteJsonLd(SITE)]);
+
 export const links: Route.LinksFunction = () => [
+  // Preload only the latin subset: it is the one the hero text needs on first
+  // paint. Other subsets load on demand through `unicode-range`.
   {
     rel: 'preload',
     href: interLatinWoff2,
@@ -27,8 +36,14 @@ export const Layout = ({ children }: { children: ReactNode }) => (
     <head>
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="theme-color" content={THEME_COLOR} />
       <Meta />
       <Links />
+      <script
+        type="application/ld+json"
+        // Safe: serializeJsonLd escapes "<", so the payload cannot close the tag.
+        dangerouslySetInnerHTML={{ __html: SITE_JSON_LD }}
+      />
     </head>
     <body>
       {children}
