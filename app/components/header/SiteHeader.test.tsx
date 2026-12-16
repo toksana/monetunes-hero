@@ -71,6 +71,21 @@ describe('SiteHeader mobile menu', () => {
     });
   });
 
+  it('locks page scroll while open and releases it on close', async () => {
+    // Arrange
+    renderHeader();
+    const trigger = screen.getByRole('button', { name: HEADER.mobileMenu.open });
+
+    // Act
+    await userEvent.click(trigger);
+    const lockWhileOpen = document.body.getAttribute('data-scroll-locked');
+    await userEvent.keyboard('{Escape}');
+
+    // Assert
+    expect(lockWhileOpen).not.toBeNull();
+    expect(document.body).not.toHaveAttribute('data-scroll-locked');
+  });
+
   it('closes on Escape and returns focus to the menu button', async () => {
     // Arrange
     renderHeader();

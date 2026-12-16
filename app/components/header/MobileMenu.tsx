@@ -50,7 +50,8 @@ interface MobileMenuProps {
 /**
  * Below lg: a full-screen dialog. Radix traps focus, closes on Esc, locks page
  * scroll and returns focus to the trigger (the live site's menu does none of
- * these).
+ * these). The scroll lock lives in Dialog.Overlay, so the overlay must be
+ * rendered even though the full-screen content covers it.
  */
 export const MobileMenu = ({ content }: MobileMenuProps) => (
   <Dialog.Root>
@@ -58,6 +59,7 @@ export const MobileMenu = ({ content }: MobileMenuProps) => (
       <MenuIcon className="size-6" />
     </Dialog.Trigger>
     <Dialog.Portal>
+      <Dialog.Overlay className="fixed inset-0 z-50 lg:hidden" />
       <Dialog.Content
         aria-describedby={undefined}
         className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-canvas motion-safe:data-[state=closed]:animate-sheet-out motion-safe:data-[state=open]:animate-sheet-in lg:hidden"
