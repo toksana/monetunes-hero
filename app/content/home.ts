@@ -114,3 +114,11 @@ export const HERO = {
     moreSocieties: '200+',
   },
 } as const satisfies HeroContent;
+
+export interface SocietyMarqueeContent {
+  label: string;
+}
+
+export const SOCIETY_MARQUEE = {
+  label: 'We reconcile across 200+ societies',
+} as const satisfies SocietyMarqueeContent;
