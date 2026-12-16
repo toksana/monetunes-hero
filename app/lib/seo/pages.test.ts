@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { PAGE_LIST } from './pages';
@@ -31,6 +34,20 @@ describe('PAGES registry', () => {
       expect(ogImage).toMatch(/^\/.+\.(png|jpe?g)$/);
       expect(priority).toBeGreaterThanOrEqual(0);
       expect(priority).toBeLessThanOrEqual(1);
+    },
+  );
+
+  it.each(PAGE_LIST.map((page) => [page.path, page] as const))(
+    '%s points at an OG image that exists in /public',
+    (_path, page) => {
+      // Arrange
+      const file = join(process.cwd(), 'public', page.ogImage);
+
+      // Act
+      const exists = existsSync(file);
+
+      // Assert
+      expect(exists).toBe(true);
     },
   );
 
