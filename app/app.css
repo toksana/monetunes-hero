@@ -68,6 +68,10 @@
   --font-sans:
     'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
+  /* Compact control text (13px), used by small buttons and nav links */
+  --text-control: 0.8125rem;
+  --text-control--line-height: 1.25rem;
+
   /* Radii */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
