@@ -68,3 +68,43 @@ export const HEADER = {
     title: 'Site navigation',
   },
 } as const satisfies HeaderContent;
+
+export interface HeroContent {
+  headline: { lead: string; highlight: string; tail: string };
+  subtitle: string;
+  search: {
+    label: string;
+    placeholder: string;
+    submit: string;
+    submitting: string;
+    artistDetected: string;
+    errors: { empty: string; notAnArtist: (type: string) => string };
+    submitted: string;
+  };
+  trustPoints: readonly string[];
+  demo: { prompt: string; cta: string };
+}
+
+export const HERO = {
+  headline: { lead: 'Find royalties you’re', highlight: 'owed', tail: '.' },
+  subtitle:
+    'Monetunes scans 200+ collection societies to find black box royalties that belong to you. Keep 100% ownership.',
+  search: {
+    label: 'Artist name or Spotify link',
+    placeholder: 'Artist name or Spotify link',
+    submit: 'Find my royalties',
+    submitting: 'Estimating…',
+    artistDetected: 'Spotify artist link recognised',
+    errors: {
+      empty: 'Enter an artist name or paste a Spotify artist link.',
+      notAnArtist: (type) =>
+        `That’s a Spotify ${type} link. Paste the artist’s profile link instead.`,
+    },
+    // UI-only build: be honest that nothing was sent. Kept to one line so the
+    // confirmation does not shift the layout.
+    submitted: 'Demo only: nothing was sent. The live product starts your estimate here.',
+  },
+  // Facts from the live site's own meta description; no new claims.
+  trustPoints: ['No upfront fee', 'No subscription', 'Keep 100% ownership'],
+  demo: { prompt: 'Label, publisher or manager?', cta: 'Book a demo' },
+} as const satisfies HeroContent;
