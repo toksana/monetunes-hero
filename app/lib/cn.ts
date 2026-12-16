@@ -9,7 +9,8 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['control'],
+      text: ['control', 'eyebrow'],
+      tracking: ['eyebrow'],
       radius: ['tile'],
       ease: ['out-brand'],
       leading: ['display'],

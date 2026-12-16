@@ -10,6 +10,8 @@ describe('cn', () => {
     ['rounded-sm', 'rounded-tile'],
     ['ease-in', 'ease-out-brand'],
     ['text-sm', 'text-control'],
+    ['text-xs', 'text-eyebrow'],
+    ['tracking-wide', 'tracking-eyebrow'],
     ['bg-canvas', 'bg-surface-1'],
     ['text-fg-muted', 'text-fg-primary'],
   ])('keeps only the last of conflicting %s and %s', (first, last) => {
@@ -22,6 +24,7 @@ describe('cn', () => {
 
   it.each([
     ['text-control', 'text-accent-fg'],
+    ['text-eyebrow', 'text-fg-secondary'],
     ['text-sm', 'text-fg-primary'],
     ['duration-fast', 'ease-out-brand'],
     ['border', 'border-line/22'],

@@ -75,6 +75,11 @@
   --text-control: 0.8125rem;
   --text-control--line-height: 1.25rem;
 
+  /* Eyebrow labels above sections: 11px, wide uppercase tracking */
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1rem;
+  --tracking-eyebrow: 0.2em;
+
   /* Radii */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
@@ -91,6 +96,9 @@
 
   /* Hero entrance: delay comes from --reveal-delay set by <Reveal> */
   --animate-reveal: reveal 560ms var(--ease-out-brand) var(--reveal-delay, 0ms) both;
+
+  /* Society logo marquee: the track holds two copies, so -50% is one seamless loop */
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes dropdown-in {
     from {
@@ -119,12 +127,23 @@
     }
   }
 
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   @keyframes reveal {
     from {
       opacity: 0;
       transform: translateY(12px);
     }
   }
+}
+
+/* Pauses a running CSS animation (the marquee on hover). */
+@utility animation-paused {
+  animation-play-state: paused;
 }
 
 /* Tailwind has no theme namespace for durations, so token-backed utilities
