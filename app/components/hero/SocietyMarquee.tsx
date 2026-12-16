@@ -27,6 +27,7 @@ const LogoList = ({ logos, duplicate = false }: LogoListProps) => (
           width={logo.width}
           height={logo.height}
           decoding="async"
+          fetchPriority="low"
           className="max-h-full max-w-full object-contain opacity-70 brightness-0 invert transition-opacity duration-base hover:opacity-100"
         />
       </li>
@@ -46,6 +47,8 @@ interface SocietyMarqueeProps {
  * edge-faded row. The copy uses the same image URLs, so it costs no requests.
  * Images are not lazy: loading="lazy" waits until each logo crosses the clip
  * edge, so logos would pop in mid-scroll. The set is small (about 60 KB).
+ * fetchPriority="low" keeps them behind the font and scripts, and stops React
+ * from adding a <link rel="preload"> to <head> for each logo.
  */
 export const SocietyMarquee = ({ content, logos }: SocietyMarqueeProps) => (
   <section aria-labelledby={LABEL_ID} className="border-t border-line/8 pt-7 pb-10 md:pb-16">

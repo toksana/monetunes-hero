@@ -63,4 +63,14 @@ describe('SocietyMarquee', () => {
       expect(img).toHaveAttribute('height', String(logos[index]?.height));
     });
   });
+
+  it('loads logos at low priority so React does not preload them in <head>', () => {
+    // Arrange & Act
+    renderMarquee();
+
+    // Assert
+    screen.getAllByRole('img').forEach((img) => {
+      expect(img).toHaveAttribute('fetchpriority', 'low');
+    });
+  });
 });
